@@ -1,0 +1,763 @@
+:root {
+  color-scheme: dark;
+  --bg: #060814;
+  --bg-soft: #0c1024;
+  --panel: rgba(16, 23, 49, 0.78);
+  --panel-strong: rgba(21, 31, 67, 0.92);
+  --text: #f4f7fb;
+  --muted: #a8b1c7;
+  --cyan: #35e6ff;
+  --violet: #9d5cff;
+  --orange: #ff9f43;
+  --danger: #ff3f6e;
+  --line: rgba(255, 255, 255, 0.14);
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(53, 230, 255, 0.18), transparent 28rem),
+    radial-gradient(circle at 80% 0%, rgba(157, 92, 255, 0.24), transparent 30rem),
+    linear-gradient(135deg, #05060d 0%, var(--bg) 52%, #10112a 100%);
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+a {
+  color: inherit;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1rem clamp(1rem, 4vw, 2rem);
+  backdrop-filter: blur(18px);
+}
+
+.brand,
+.main-nav,
+.hero-actions,
+.stat-strip,
+.hud-bar,
+.combat-log,
+.site-footer,
+.play-card {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  color: #041018;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  border-radius: 0.75rem;
+  box-shadow: 0 0 28px rgba(53, 230, 255, 0.45);
+}
+
+.main-nav {
+  gap: clamp(0.7rem, 2vw, 1.6rem);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.main-nav a {
+  text-decoration: none;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  color: var(--cyan);
+}
+
+.section-shell {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.92fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  min-height: calc(100vh - 5rem);
+  padding: clamp(3rem, 8vw, 6rem) 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.9rem;
+  color: var(--cyan);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 11ch;
+  margin-bottom: 1.25rem;
+  font-size: clamp(3.2rem, 8vw, 6.8rem);
+  line-height: 0.88;
+  letter-spacing: -0.07em;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.35rem;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.hero-text {
+  max-width: 42rem;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.hero-actions {
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  color: #031017;
+  background: linear-gradient(135deg, var(--cyan), #79f6d2);
+  box-shadow: 0 18px 46px rgba(53, 230, 255, 0.28);
+}
+
+.button-secondary {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--line);
+}
+
+.stat-strip {
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.stat-strip div {
+  min-width: 8.5rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+
+.stat-strip dt {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.stat-strip dd {
+  margin: 0.3rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.hero-visual {
+  perspective: 1200px;
+}
+
+.screen-frame {
+  position: relative;
+  overflow: hidden;
+  padding: 1rem;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.03)),
+    var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2rem;
+  box-shadow: var(--shadow);
+  transform: rotateX(7deg) rotateY(-9deg);
+}
+
+.screen-frame::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  transform: translateX(-120%);
+  animation: screen-shine 6s ease-in-out infinite;
+}
+
+.hud-bar,
+.combat-log {
+  position: relative;
+  z-index: 2;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: #d9fbff;
+  font-size: 0.77rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hud-bar {
+  padding: 0.8rem;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(53, 230, 255, 0.22);
+  border-radius: 1rem;
+}
+
+.arena-window {
+  position: relative;
+  min-height: 440px;
+  margin: 1rem 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(53, 230, 255, 0.2), transparent 18rem),
+    linear-gradient(to bottom, rgba(3, 7, 18, 0.2), #070b18 70%);
+  border: 1px solid rgba(53, 230, 255, 0.2);
+  border-radius: 1.5rem;
+}
+
+.arena-window::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 46px 46px;
+  transform: perspective(350px) rotateX(62deg) translateY(88px) scale(1.4);
+  transform-origin: bottom;
+}
+
+.arena-grid {
+  position: absolute;
+  right: -18%;
+  bottom: -18%;
+  left: -18%;
+  height: 64%;
+  background:
+    linear-gradient(90deg, transparent 49%, rgba(53, 230, 255, 0.42) 50%, transparent 51%),
+    linear-gradient(transparent 49%, rgba(157, 92, 255, 0.32) 50%, transparent 51%);
+  background-size: 64px 64px;
+  transform: perspective(430px) rotateX(67deg);
+  transform-origin: bottom;
+  animation: grid-drift 7s linear infinite;
+}
+
+.player-reticle {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 6rem;
+  height: 6rem;
+  border: 1px solid rgba(53, 230, 255, 0.7);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 26px rgba(53, 230, 255, 0.28);
+}
+
+.player-reticle::before,
+.player-reticle::after,
+.player-reticle span::before,
+.player-reticle span::after {
+  position: absolute;
+  content: "";
+  background: var(--cyan);
+}
+
+.player-reticle::before,
+.player-reticle::after {
+  top: 50%;
+  width: 1.65rem;
+  height: 2px;
+}
+
+.player-reticle::before {
+  left: -2.2rem;
+}
+
+.player-reticle::after {
+  right: -2.2rem;
+}
+
+.player-reticle span::before,
+.player-reticle span::after {
+  left: 50%;
+  width: 2px;
+  height: 1.65rem;
+}
+
+.player-reticle span::before {
+  top: -2.2rem;
+}
+
+.player-reticle span::after {
+  bottom: -2.2rem;
+}
+
+.cover,
+.opponent-bot,
+.shot-trail {
+  position: absolute;
+}
+
+.cover {
+  bottom: 4.5rem;
+  width: 7rem;
+  height: 9rem;
+  background: linear-gradient(135deg, rgba(157, 92, 255, 0.38), rgba(53, 230, 255, 0.16));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1rem 1rem 0.35rem 0.35rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+}
+
+.cover-left {
+  left: 11%;
+  transform: skewY(8deg);
+}
+
+.cover-right {
+  right: 12%;
+  height: 11rem;
+  transform: skewY(-7deg);
+}
+
+.opponent-bot {
+  top: 33%;
+  left: 59%;
+  display: grid;
+  width: 5.5rem;
+  height: 7.5rem;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  animation: bot-strafe 4.8s ease-in-out infinite;
+}
+
+.bot-core {
+  width: 3.2rem;
+  height: 4.8rem;
+  background: linear-gradient(180deg, var(--danger), var(--orange));
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  border-radius: 1.5rem 1.5rem 0.8rem 0.8rem;
+  box-shadow:
+    0 0 32px rgba(255, 63, 110, 0.72),
+    inset 0 0 18px rgba(255, 255, 255, 0.3);
+}
+
+.bot-scan {
+  position: absolute;
+  width: 7rem;
+  height: 7rem;
+  border: 1px solid rgba(255, 63, 110, 0.48);
+  border-radius: 50%;
+  animation: scan-pulse 1.8s ease-out infinite;
+}
+
+.shot-trail {
+  top: 45%;
+  left: 40%;
+  width: 17rem;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  filter: drop-shadow(0 0 10px var(--cyan));
+  transform: rotate(-9deg);
+  animation: shot-flash 2.4s ease-in-out infinite;
+}
+
+.combat-log {
+  flex-wrap: wrap;
+  padding: 0.35rem 0.2rem 0;
+  color: var(--muted);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 0 0 clamp(4rem, 8vw, 7rem);
+}
+
+.feature-card,
+.intel-panel,
+.behavior-output,
+.map-card,
+.play-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.feature-card {
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+}
+
+.feature-icon {
+  display: inline-flex;
+  margin-bottom: 2.5rem;
+  color: var(--cyan);
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+.feature-card h2 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.feature-card p {
+  margin-bottom: 0;
+}
+
+.arena,
+.intel {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  padding: clamp(4rem, 8vw, 7rem) 0;
+}
+
+.map-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(5, minmax(4.2rem, 1fr));
+  gap: 0.7rem;
+  min-height: 380px;
+  padding: 1rem;
+  border-radius: 2rem;
+}
+
+.map-card::before {
+  position: absolute;
+  inset: 1rem;
+  pointer-events: none;
+  content: "";
+  border: 1px dashed rgba(53, 230, 255, 0.3);
+  border-radius: 1.4rem;
+}
+
+.map-zone {
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  color: #dffcff;
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1rem;
+}
+
+.spawn {
+  background: rgba(53, 230, 255, 0.14);
+  border-color: rgba(53, 230, 255, 0.42);
+}
+
+.player-spawn {
+  grid-area: 4 / 1 / 6 / 3;
+}
+
+.ai-spawn {
+  grid-area: 1 / 5 / 3 / 7;
+}
+
+.bridge {
+  grid-area: 2 / 2 / 3 / 6;
+}
+
+.core {
+  grid-area: 3 / 3 / 5 / 5;
+  background: rgba(255, 159, 67, 0.18);
+  border-color: rgba(255, 159, 67, 0.44);
+}
+
+.tunnel {
+  grid-area: 1 / 1 / 4 / 2;
+}
+
+.intel {
+  grid-template-columns: 1fr 0.65fr 1fr;
+}
+
+.intel-panel,
+.behavior-output {
+  min-height: 19rem;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border-radius: 1.5rem;
+}
+
+.behavior-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.behavior-item {
+  width: 100%;
+  padding: 1rem;
+  color: var(--text);
+  font: inherit;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.behavior-item.active,
+.behavior-item:hover,
+.behavior-item:focus-visible {
+  color: #031017;
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.behavior-output {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    linear-gradient(135deg, rgba(53, 230, 255, 0.16), rgba(157, 92, 255, 0.16)),
+    var(--panel-strong);
+}
+
+.play-card {
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(4rem, 8vw, 7rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 2rem;
+}
+
+.play-card p {
+  max-width: 48rem;
+  margin-bottom: 0;
+}
+
+.site-footer {
+  justify-content: center;
+  min-height: 5rem;
+  padding: 1rem;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@keyframes screen-shine {
+  0%,
+  42% {
+    transform: translateX(-120%);
+  }
+
+  62%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes grid-drift {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 64px 64px;
+  }
+}
+
+@keyframes bot-strafe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+
+  50% {
+    transform: translate(-78%, -43%);
+  }
+}
+
+@keyframes scan-pulse {
+  from {
+    opacity: 0.8;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes shot-flash {
+  0%,
+  55%,
+  100% {
+    opacity: 0;
+    transform: rotate(-9deg) translateX(-4rem);
+  }
+
+  62% {
+    opacity: 1;
+    transform: rotate(-9deg) translateX(0);
+  }
+}
+
+@media (max-width: 920px) {
+  .site-header {
+    position: static;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero,
+  .arena,
+  .intel {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .screen-frame {
+    transform: none;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .play-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 620px) {
+  .main-nav {
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-size: clamp(2.8rem, 17vw, 4.5rem);
+  }
+
+  .arena-window {
+    min-height: 340px;
+  }
+
+  .hud-bar,
+  .combat-log {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cover {
+    width: 4.6rem;
+    height: 6.5rem;
+  }
+
+  .opponent-bot {
+    left: 64%;
+  }
+
+  .map-card {
+    grid-template-rows: repeat(5, minmax(3.5rem, 1fr));
+    min-height: 320px;
+  }
+
+  .map-zone {
+    font-size: 0.65rem;
+  }
+}

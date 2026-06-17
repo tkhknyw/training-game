@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Arena One is a 3D first-person shooter concept where you duel a single adaptive computer opponent in a neon combat arena."
+    >
+    <title>Arena One | 3D First-Person Arena Shooter</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Arena One home">
+        <span class="brand-mark">A1</span>
+        <span>Arena One</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#game">Game</a>
+        <a href="#arena">Arena</a>
+        <a href="#intel">Opponent</a>
+        <a href="#play">Play</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section-shell" id="game">
+        <div class="hero-copy">
+          <p class="eyebrow">3D first-person duel shooter</p>
+          <h1>One arena. One computer rival. No second chances.</h1>
+          <p class="hero-text">
+            Enter a compact neon combat arena built for fast reads, sharp aim,
+            and tense one-on-one battles against an adaptive AI opponent.
+          </p>
+
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="button button-primary" href="#play">Enter the Arena</a>
+            <a class="button button-secondary" href="#arena">View Arena Intel</a>
+          </div>
+
+          <dl class="stat-strip" aria-label="Game highlights">
+            <div>
+              <dt>Mode</dt>
+              <dd>1v1 AI</dd>
+            </div>
+            <div>
+              <dt>View</dt>
+              <dd>First person</dd>
+            </div>
+            <div>
+              <dt>Goal</dt>
+              <dd>Best of 7</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" aria-label="Stylized arena combat preview">
+          <div class="screen-frame">
+            <div class="hud-bar">
+              <span>Shield 82%</span>
+              <span>Round 03</span>
+              <span>Ammo 18</span>
+            </div>
+            <div class="arena-window">
+              <div class="arena-grid"></div>
+              <div class="player-reticle" aria-hidden="true">
+                <span></span>
+              </div>
+              <div class="cover cover-left"></div>
+              <div class="cover cover-right"></div>
+              <div class="opponent-bot">
+                <span class="bot-core"></span>
+                <span class="bot-scan"></span>
+              </div>
+              <div class="shot-trail"></div>
+            </div>
+            <div class="combat-log" aria-label="Combat status">
+              <span>AI rival flanking east corridor</span>
+              <span>Pulse rifle charged</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-grid section-shell" aria-label="Core game features">
+        <article class="feature-card">
+          <span class="feature-icon">01</span>
+          <h2>Instant tactical reads</h2>
+          <p>
+            Clean sightlines, hard cover, and vertical ramps keep every duel
+            readable while rewarding movement and precision.
+          </p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">02</span>
+          <h2>Adaptive AI rival</h2>
+          <p>
+            The computer opponent changes routes after each round, punishes
+            repeated habits, and pressures weak angles.
+          </p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">03</span>
+          <h2>Fast round loop</h2>
+          <p>
+            Short rounds, quick respawns, and visible arena intel make it easy
+            to learn, rematch, and improve.
+          </p>
+        </article>
+      </section>
+
+      <section class="arena section-shell" id="arena">
+        <div>
+          <p class="eyebrow">Arena layout</p>
+          <h2>Designed for tense single-opponent combat.</h2>
+          <p>
+            The arena is compact enough to force encounters, but layered with
+            flank routes and elevated firing lanes so every round has choices.
+          </p>
+        </div>
+
+        <div class="map-card" aria-label="Arena map diagram">
+          <div class="map-zone spawn player-spawn">Player spawn</div>
+          <div class="map-zone bridge">High bridge</div>
+          <div class="map-zone core">Power core</div>
+          <div class="map-zone tunnel">Side tunnel</div>
+          <div class="map-zone spawn ai-spawn">AI spawn</div>
+        </div>
+      </section>
+
+      <section class="intel section-shell" id="intel">
+        <div class="intel-panel">
+          <p class="eyebrow">Computer opponent</p>
+          <h2>Meet Vektor, the arena's single AI combatant.</h2>
+          <p>
+            Vektor tracks your aim time, favorite cover, and route choices. If
+            you camp, it flushes you out. If you rush, it baits the angle.
+          </p>
+        </div>
+
+        <div class="behavior-list">
+          <button class="behavior-item active" type="button" data-behavior="flank">
+            Flank pressure
+          </button>
+          <button class="behavior-item" type="button" data-behavior="bait">
+            Bait and punish
+          </button>
+          <button class="behavior-item" type="button" data-behavior="hunt">
+            Low-health hunt
+          </button>
+        </div>
+
+        <div class="behavior-output" aria-live="polite">
+          <h3 id="behavior-title">Flank pressure</h3>
+          <p id="behavior-copy">
+            Vektor rotates through side tunnel routes when you hold the central
+            bridge too long.
+          </p>
+        </div>
+      </section>
+
+      <section class="play-card section-shell" id="play">
+        <div>
+          <p class="eyebrow">Mission brief</p>
+          <h2>Lock in for a best-of-seven duel.</h2>
+          <p>
+            Win four rounds before Vektor does. Track the arena, manage shields,
+            and use every piece of cover before the rival adapts.
+          </p>
+        </div>
+        <a class="button button-primary" href="#top">Start briefing</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Arena One concept website. Built for a focused 3D FPS duel experience.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
